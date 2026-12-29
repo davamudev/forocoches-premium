@@ -32,6 +32,9 @@ export const FONT = {
 //  REUSABLE STYLE STRINGS
 // ============================================================
 
+// The forum's dark mode restyles every field on the page (white text on our white panel)
+const FIELD = 'background:white;color:#333;';
+
 export const STYLE = {
   // Buttons
   BTN_PRIMARY: 'border:none;background:#FD5D4D;color:white;border-radius:4px;padding:4px 8px;cursor:pointer;font-size:11px;font-weight:bold;',
@@ -62,8 +65,9 @@ export const STYLE = {
   USER_LIST: 'margin-bottom:8px;max-height:180px;overflow-y:auto;',
 
   // Input
-  INPUT: 'flex:1;padding:6px 8px;border:1px solid #ccc;border-radius:5px;font-size:13px;',
-  TEXTAREA: 'width:100%;height:120px;border:1px solid #ccc;border-radius:5px;padding:6px;font-size:13px;box-sizing:border-box;resize:vertical;',
+  FIELD,
+  INPUT: FIELD + 'flex:1;padding:6px 8px;border:1px solid #ccc;border-radius:5px;font-size:13px;',
+  TEXTAREA: FIELD + 'width:100%;height:120px;border:1px solid #ccc;border-radius:5px;padding:6px;font-size:13px;box-sizing:border-box;resize:vertical;',
   INPUT_ROW: 'display:flex;gap:6px;',
 
   // OP row

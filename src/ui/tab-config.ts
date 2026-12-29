@@ -111,7 +111,7 @@ export function buildConfigTab(content: HTMLElement): void {
   tppLbl.style.cssText = 'font-size:13px;color:#333;flex:1;';
   tppRow.appendChild(tppLbl);
   const tppSelect = document.createElement('select');
-  tppSelect.style.cssText = 'padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:12px;';
+  tppSelect.style.cssText = STYLE.FIELD + 'padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:12px;';
   [40, 80, 120, 160].forEach((n) => {
     const opt = document.createElement('option');
     opt.value = String(n);
@@ -205,7 +205,7 @@ export function buildConfigTab(content: HTMLElement): void {
   poleMsgLabel.style.cssText = 'font-size:11px;color:#999;margin-bottom:4px;';
   poleMsgRow.appendChild(poleMsgLabel);
   const poleTextarea = document.createElement('textarea');
-  poleTextarea.style.cssText = 'width:100%;height:50px;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;resize:vertical;';
+  poleTextarea.style.cssText = STYLE.FIELD + 'width:100%;height:50px;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;resize:vertical;';
   poleTextarea.value = getPoleMessage();
   poleTextarea.addEventListener('change', () => { setPoleMessage(poleTextarea.value); });
   poleMsgRow.appendChild(poleTextarea);
