@@ -26,6 +26,20 @@ function matchAuthorBeforeDate(text: string): string {
   return m ? m[1].replace(/\s+/g, ' ').trim().toLowerCase() : '';
 }
 
+// Counts use a dot for thousands: a bare \d+ reads "1.000 Mensajes" as "000", a thread without replies
+const COUNT = '(\\d{1,3}(?:\\.\\d{3})+|\\d+)';
+const MESSAGES_RE = new RegExp(COUNT + '\\s*Mensajes?', 'i');
+const REPLIES_RE = new RegExp(COUNT + '\\s*Respuestas?', 'i');
+const BEFORE_USER_RE = new RegExp(COUNT + '\\s+@\\s+[a-zA-Z0-9_\\-.]+', 'i');
+
+function readCount(text: string, ...patterns: RegExp[]): number {
+  for (const re of patterns) {
+    const m = text.match(re);
+    if (m) return parseInt(m[1].replace(/\./g, ''), 10);
+  }
+  return -1;
+}
+
 // ── Detection ────────────────────────────────────────────
 
 function detectTheme(): Theme {
@@ -99,27 +113,9 @@ function createMobileV1Adapter(): DomAdapter {
 
   function getMessageCount(container: HTMLElement | null, extraContainer: HTMLElement | null): number {
     if (!container) return -1;
-    const text = (container.textContent || '').replace(/\xA0/g, ' ');
-
-    const msgMatch = text.match(/(\d+)\s*Mensajes?/i);
-    if (msgMatch) return parseInt(msgMatch[1], 10);
-
-    const countMatch = text.match(/(\d+)\s+@\s+[a-zA-Z0-9_\-.]+/i);
-    if (countMatch) return parseInt(countMatch[1], 10);
-
-    const respMatch = text.match(/(\d+)\s*Respuestas?/i);
-    if (respMatch) return parseInt(respMatch[1], 10);
-
-    if (extraContainer) {
-      const extraText = extraContainer.textContent.trim();
-      const m = extraText.match(/^\d+\s*Mensajes?\s*,/i);
-      if (m) {
-        const cm = extraText.match(/^(\d+)/);
-        if (cm) return parseInt(cm[1], 10);
-      }
-    }
-
-    return -1;
+    // Info line only: in the container's text the title runs into the count ("Golf 8" + "0 Mensajes")
+    const info = extraContainer || container.querySelector('.asmvinfo') || container;
+    return readCount((info.textContent || '').replace(/\xA0/g, ' '), MESSAGES_RE, BEFORE_USER_RE, REPLIES_RE);
   }
 
   function extractAuthorLegacy(container: HTMLElement | null): string {
@@ -270,15 +266,7 @@ function createMobileV2Adapter(): DomAdapter {
 
   function getMessageCount(container: HTMLElement | null): number {
     if (!container) return -1;
-    const text = (container.textContent || '').replace(/\xA0/g, ' ');
-
-    const msgMatch = text.match(/(\d+)\s*Mensajes?/i);
-    if (msgMatch) return parseInt(msgMatch[1], 10);
-
-    const countMatch = text.match(/(\d+)\s+@\s+[a-zA-Z0-9_\-.]+/i);
-    if (countMatch) return parseInt(countMatch[1], 10);
-
-    return -1;
+    return readCount((container.textContent || '').replace(/\xA0/g, ' '), MESSAGES_RE, BEFORE_USER_RE);
   }
 
   function extractAuthorMobileV2(container: HTMLElement | null): string {
@@ -416,14 +404,7 @@ function createDesktopV1Adapter(): DomAdapter {
       const count = parseInt(strong.textContent!.replace(/\./g, ''), 10);
       if (!isNaN(count)) return count;
     }
-    const text = container.textContent || '';
-    const msgMatch = text.match(/(\d+)\s*Mensajes?/i);
-    if (msgMatch) return parseInt(msgMatch[1], 10);
-    const respMatch = text.match(/(\d+)\s*Respuestas?/i);
-    if (respMatch) return parseInt(respMatch[1], 10);
-    const countMatch = text.match(/(\d+)\s+@\s+[a-zA-Z0-9_\-.]+/i);
-    if (countMatch) return parseInt(countMatch[1], 10);
-    return -1;
+    return readCount(container.textContent || '', MESSAGES_RE, REPLIES_RE, BEFORE_USER_RE);
   }
 
   function getThreadAuthor(container: HTMLElement | null): string {
@@ -532,12 +513,7 @@ function createDesktopV2Adapter(): DomAdapter {
       const count = parseInt(whoPostedLink.textContent!.replace(/\./g, ''), 10);
       if (!isNaN(count)) return count;
     }
-    const text = (container.textContent || '').replace(/\xA0/g, ' ');
-    const msgMatch = text.match(/(\d+)\s*Mensajes?/i);
-    if (msgMatch) return parseInt(msgMatch[1], 10);
-    const countMatch = text.match(/(\d+)\s+@\s+[a-zA-Z0-9_\-.]+/i);
-    if (countMatch) return parseInt(countMatch[1], 10);
-    return -1;
+    return readCount((container.textContent || '').replace(/\xA0/g, ' '), MESSAGES_RE, BEFORE_USER_RE);
   }
 
   function getThreadAuthor(container: HTMLElement | null): string {

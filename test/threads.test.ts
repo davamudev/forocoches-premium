@@ -33,6 +33,30 @@ describe('Thread authors', () => {
   });
 });
 
+describe('Message counts', () => {
+  // Finds a thread with replies and lets the test rewrite its count
+  async function withCount(theme: 'mobile/v1' | 'mobile/v2', count: string, title?: string) {
+    const app = await loadApp();
+    setupDom(fixture(`${theme}/forumdisplay.html`), FC + 'forumdisplay.php?f=2');
+    app.resetAdapter();
+    const t = threadsWithLink(app).find((x) => x.messageCount > 0)!;
+    const el = [...t.container.querySelectorAll('span, strong')].find((e) => !e.children.length && e.textContent?.trim() === String(t.messageCount))!;
+    el.textContent = count;
+    if (title) t.a.textContent = title;
+    return app.findThreads().find((x) => x.container === t.container)?.messageCount;
+  }
+
+  it.each(['mobile/v1', 'mobile/v2'] as const)('a thousands dot does not turn 1.000 replies into 0 [%s]', async (theme) => {
+    expect(await withCount(theme, '1.000')).toBe(1000);
+    expect(await withCount(theme, '14.343')).toBe(14343);
+    expect(await withCount(theme, '0')).toBe(0);
+  });
+
+  it('mobile-v1: digits at the end of the title are not part of the count', async () => {
+    expect(await withCount('mobile/v1', '0', 'Opiniones del Golf 8')).toBe(0);
+  });
+});
+
 describe('Hidden threads', () => {
   it.each(THEMES)('hiding one thread leaves the rest visible [%s]', async (theme) => {
     const app = await loadApp();
