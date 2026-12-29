@@ -90,8 +90,9 @@ export const STYLE = {
   CONFIG_LABEL: 'font-size:13px;color:#333;flex:1;',
   CONFIG_DESC: 'font-size:11px;color:#999;margin:-2px 0 6px 0;',
 
-  // Hidden summary (from hide-threads.ts)
-  HIDDEN_SUMMARY: 'margin:10px;padding:16px;border-radius:12px;background:var(--section-background-color,#f0f0f0);border:1px solid var(--separator-color,#ddd);font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--text-color,#666);',
+  // Hidden summary (from hide-threads.ts). Mobile designs lack --section-background-color:
+  // the translucent fallback stays readable with the forum's dark mode text color.
+  HIDDEN_SUMMARY: 'margin:10px;padding:16px;border-radius:12px;background:var(--section-background-color,rgba(127,127,127,0.12));border:1px solid var(--separator-color,#ddd);font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--text-color,#666);',
   HIDDEN_HEADER: 'font-weight:bold;margin-bottom:10px;font-size:14px;color:var(--gray-text,#888);',
   HIDDEN_ROW: 'padding:3px 0;opacity:0.5;font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;',
   HIDDEN_INFO: 'color:var(--gray-text,#999);font-size:11px;',
