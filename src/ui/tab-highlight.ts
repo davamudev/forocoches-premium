@@ -38,7 +38,7 @@ function makeGroupCard(
   descInput.type = 'text';
   descInput.placeholder = 'Descripci\u00F3n...';
   descInput.value = group.desc;
-  descInput.style.cssText = 'flex:1;padding:3px 6px;border:1px solid #ccc;border-radius:4px;font-size:11px;';
+  descInput.style.cssText = STYLE.FIELD + 'flex:1;padding:3px 6px;border:1px solid #ccc;border-radius:4px;font-size:11px;';
   descInput.addEventListener('change', () => {
     group.desc = descInput.value;
     save(allGroups);
@@ -99,7 +99,7 @@ function makeGroupCard(
     const inp = document.createElement('input');
     inp.type = 'text';
     inp.placeholder = 'a\u00F1adir usuario...';
-    inp.style.cssText = 'flex:1;padding:3px 6px;border:1px solid #ccc;border-radius:4px;font-size:11px;';
+    inp.style.cssText = STYLE.FIELD + 'flex:1;padding:3px 6px;border:1px solid #ccc;border-radius:4px;font-size:11px;';
     const addBtn = document.createElement('button');
     addBtn.textContent = '+';
     addBtn.style.cssText = 'border:none;background:' + COLORS.PRIMARY + ';color:white;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:13px;font-weight:bold;';
@@ -121,7 +121,7 @@ function makeGroupCard(
   } else {
     // word group
     const textarea = document.createElement('textarea');
-    textarea.style.cssText = 'width:100%;height:50px;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:11px;box-sizing:border-box;resize:vertical;';
+    textarea.style.cssText = STYLE.FIELD + 'width:100%;height:50px;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:11px;box-sizing:border-box;resize:vertical;';
     textarea.value = group.items.join('\n');
     textarea.placeholder = 'Una palabra por l\u00EDnea';
     textarea.addEventListener('change', () => {

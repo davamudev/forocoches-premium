@@ -1,5 +1,6 @@
 import { toast, log } from './toast';
 import { cleanUser } from './utils';
+import { STYLE } from './ui/styles';
 
 const KEY_USER_NOTES = 'fc_user_notes';
 
@@ -66,7 +67,7 @@ function showNotePopup(anchor: HTMLElement, username: string): void {
   const textarea = document.createElement('textarea');
   textarea.value = note;
   textarea.placeholder = 'Escribe tu nota aquí...';
-  textarea.style.cssText = 'width:100%;height:80px;border:1px solid #ddd;border-radius:6px;padding:8px;font-size:12px;font-family:Helvetica,Arial,sans-serif;box-sizing:border-box;resize:vertical;outline:none;';
+  textarea.style.cssText = STYLE.FIELD + 'width:100%;height:80px;border:1px solid #ddd;border-radius:6px;padding:8px;font-size:12px;font-family:Helvetica,Arial,sans-serif;box-sizing:border-box;resize:vertical;outline:none;';
   textarea.style.borderColor = '#8E44AD';
   popup.appendChild(textarea);
 

@@ -13,3 +13,4 @@ export { normalizeStr, cleanUser } from '../src/utils';
 export { startObserver } from '../src/observer';
 export { enhancePagination } from '../src/pagination';
 export * as presets from '../src/ui/presets';
+export { togglePanel } from '../src/ui/index';

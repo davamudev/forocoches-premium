@@ -3,6 +3,18 @@
 Todos los cambios relevantes de Forocoches Premium. Formato basado en
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.5.1] - 2026-12-29
+
+### Cambiado
+- README renovado: capturas nuevas, tabla de compatibilidad e instalación por dispositivo. En Android se recomienda Firefox, porque Kiwi Browser ya no se mantiene.
+
+### Corregido
+- **Móvil antiguo**: al ocultar un hilo desaparecía también el siguiente, sin aparecer en el resumen.
+- **Móvil**: los hilos con 1.000, 2.000... mensajes justos contaban como sin respuestas. Se resaltaban, y la Pole podía publicar en ellos.
+- **Móvil antiguo**: no se detectaban los hilos sin respuestas cuyo título terminaba en un número.
+- **Modo oscuro**: no se leían el resumen "Hilos ocultos" (móvil nuevo) ni los cuadros de texto del panel y de las notas (PC nuevo).
+- Las direcciones de actualización y el enlace del panel apuntan a la ubicación actual del repositorio.
+
 ## [1.5.0] - 2026-10-27
 
 ### Añadido
@@ -91,6 +103,7 @@ Primera versión pública (solo diseños móviles).
 - Panel flotante con pestañas Usuarios, Palabras (con categorías predefinidas), Config y Logs; exportar/importar.
 - Botones flotantes de subir y bajar.
 
+[1.5.1]: https://github.com/davamudev/forocoches-premium/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/davamudev/forocoches-premium/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/davamudev/forocoches-premium/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/davamudev/forocoches-premium/compare/v1.2.0...v1.3.0
