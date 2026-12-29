@@ -89,12 +89,12 @@ function createMobileV1Adapter(): DomAdapter {
     return anchor.parentNode as HTMLElement;
   }
 
+  // Info line ("12 Mensajes, Hoy (09:00) autor") in a <li> of its own after the title's.
+  // When the thread's <li> already holds it, the next <li> is another thread.
   function getExtraContainer(container: HTMLElement): HTMLElement | null {
-    if (container.tagName === 'LI') {
-      const nextLI = container.nextElementSibling;
-      if (nextLI && nextLI.tagName === 'LI') return nextLI as HTMLElement;
-    }
-    return null;
+    const next = container.nextElementSibling;
+    if (container.tagName !== 'LI' || next?.tagName !== 'LI' || container.querySelector('.asmvinfo')) return null;
+    return /^[\d.]+\s*Mensajes?\s*,/i.test((next.textContent || '').trim()) ? (next as HTMLElement) : null;
   }
 
   function getMessageCount(container: HTMLElement | null, extraContainer: HTMLElement | null): number {

@@ -33,6 +33,30 @@ describe('Thread authors', () => {
   });
 });
 
+describe('Hidden threads', () => {
+  it.each(THEMES)('hiding one thread leaves the rest visible [%s]', async (theme) => {
+    const app = await loadApp();
+    setupDom(fixture(`${theme}/forumdisplay.html`), FC + 'forumdisplay.php?f=2');
+    app.resetAdapter();
+    // Some fixtures were saved with threads already hidden by an older run
+    const th = threadsWithLink(app).filter((t) => t.container.style.display !== 'none');
+    th[0].a.textContent = 'Hilo zzzuno';
+    app.hideThreads([], ['zzzuno']);
+    expect(th.flatMap((t, i) => (t.container.style.display === 'none' ? [i] : []))).toEqual([0]);
+  });
+
+  it('mobile-v1: an info row of its own is hidden along with its thread', async () => {
+    const app = await loadApp();
+    setupDom(`<div class="page-margin"><ul>
+      <li><a href="showthread.php?t=1">Hilo zzzuno</a></li><li>1.342 Mensajes, Hoy (09:00) autor1</li>
+      <li><a href="showthread.php?t=2">Otro hilo</a></li><li>3 Mensajes, Hoy (09:01) autor2</li>
+    </ul></div>`, FC + 'forumdisplay.php?f=2');
+    app.resetAdapter();
+    app.hideThreads([], ['zzzuno']);
+    expect([...document.querySelectorAll('li')].map((li) => li.style.display === 'none')).toEqual([true, true, false, false]);
+  });
+});
+
 describe('Word filters', () => {
   async function forum() {
     const app = await loadApp();
