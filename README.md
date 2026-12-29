@@ -49,15 +49,21 @@
 | **Copia de seguridad** | Exporta e importa en un archivo JSON la configuración, las listas, los grupos y las notas. |
 
 <p align="center">
-  <img src="images/readme/detalle.webp" width="100%" alt="Resumen de hilos ocultos, pestaña de palabras clave con categorías, pestaña de usuarios ignorados y nota privada sobre un usuario">
+  <img src="images/readme/detalle.webp" width="100%" alt="Resumen de hilos ocultos y pestañas del panel: palabras clave con categorías, usuarios ignorados y grupos de resaltado">
   <br>
-  <sub>Hilos ocultos y su motivo · Palabras clave por categorías · Usuarios ignorados · Notas privadas</sub>
+  <sub>Hilos ocultos y su motivo · Palabras clave por categorías · Usuarios ignorados · Grupos de resaltado</sub>
 </p>
 
 <p align="center">
-  <img src="images/readme/escritorio.webp" width="100%" alt="Listado del foro en el ordenador con hilos resaltados por grupos y el panel abierto en la pestaña Resaltado">
+  <img src="images/readme/notas.webp" width="100%" alt="Nota privada sobre un usuario: editándola desde su mensaje en el ordenador y visible en su perfil desde el móvil">
   <br>
-  <sub>Grupos de resaltado en el ordenador. Capturas de la versión 1.5.0 con hilos y mensajes de ejemplo.</sub>
+  <sub>Notas privadas, en los mensajes y en el perfil</sub>
+</p>
+
+<p align="center">
+  <img src="images/readme/escritorio.webp" width="100%" alt="Listado del foro en el ordenador con hilos resaltados y el panel abierto en las opciones de color">
+  <br>
+  <sub>Hilos resaltados y opciones de color en el ordenador. Contenido de ejemplo.</sub>
 </p>
 
 ## Instalación
